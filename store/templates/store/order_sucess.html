@@ -1,0 +1,42 @@
+{% load cart_filters %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Successful</title>
+</head>
+<body>
+    <h1>🎉 Order Placed Successfully!</h1>
+    <p>Thank you, <strong>{{ request.user.username }}</strong>, for your purchase.</p>
+
+    {% if order %}
+        <h3>🧾 Order Summary</h3>
+        <p><strong>Order ID:</strong> {{ order.id }}</p>
+        <p><strong>Date:</strong> {{ order.created_at }}</p>
+
+        <table border="1" cellpadding="6">
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price (₹)</th>
+                <th>Total (₹)</th>
+            </tr>
+            {% for item in order.items.all %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.product.price }}</td>
+                <td>{{ item.quantity|multiply:item.product.price }}</td>
+
+            </tr>
+            {% endfor %}
+        </table>
+
+        <h3>Total: ₹{{ order.total_price }}</h3>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'order_history' %}">🧾 View My Orders</a> |
+    <a href="{% url 'home' %}">🏠 Continue Shopping</a>
+</body>
+</html>
+
